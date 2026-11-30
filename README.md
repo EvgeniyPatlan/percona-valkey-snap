@@ -22,12 +22,9 @@ rest of the Percona snap family.
 
 | Branch | apt source | Version |
 |---|---|---|
-| `9.1/edge` | `repo.percona.com/valkey-91/apt` (resolute, main + testing*) | 9.1.1-1 |
+| `9.1/edge` | `repo.percona.com/valkey-91/apt` (resolute, main) | 9.1.4-1 |
 
-\* `main` carries most packages; `percona-valkey-ldap` is pinned from
-`testing` because Percona's Ubuntu builds of it are, as of this writing,
-only published there (its Debian builds are in `main`). Every other
-package is exact-version-pinned, so nothing else can drift.
+Every package is exact-version-pinned, so nothing can drift.
 
 ## Getting the snap
 
@@ -57,9 +54,8 @@ sudo snap install ./percona-valkey_*.snap --dangerous --jailmode
 
 Requires the `snapcraft` and `lxd` snaps.
 
-A Store channel exists for this track (`9.1/edge`), but the release
-workflow only publishes when the repository's `RELEASE_ENABLED` variable
-is set, so Store availability isn't guaranteed.
+The snap is not published to the Snap Store yet: the release workflow only
+publishes when the repository's `RELEASE_ENABLED` variable is set.
 
 ## First steps
 
@@ -172,15 +168,9 @@ needs the `lxd` snap.)
 `package-repositories`, and bumps any pin (and the top-level `version:`
 field, derived from the `percona-valkey-server` pin) that is out of date.
 
-For a package available from more than one component (this repo declares
-both `main` and `testing` from the same apt source), the script only takes
-candidate versions from the first component, in the order listed under
-`components:`, that actually contains that package — so
-`percona-valkey-ldap` resolves from `testing` (absent from `main` as of
-this writing, see the tracks table above) while every other package
-resolves from `main` and ignores any newer build that happens to also sit
-in `testing`. If Percona later syncs `percona-valkey-ldap`'s Ubuntu builds
-into `main`, the same rule switches it to tracking `main` automatically.
+If more than one component is ever declared for an apt source, the script
+only takes candidate versions from the first component, in the order listed
+under `components:`, that actually contains that package.
 
 ### Automated
 

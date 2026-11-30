@@ -1,5 +1,5 @@
 name: percona-valkey
-version: '9.1.2-1'
+version: '9.1.4-1'
 summary: Percona for Valkey with all bundle modules in a snap.
 description: |
   Percona for Valkey packages Valkey — the open-source, Linux
@@ -67,17 +67,10 @@ package-repositories:
   - type: apt
     url: https://repo.percona.com/valkey-91/apt
     suites: [resolute]
-    # testing is enabled ONLY for percona-valkey-ldap: Percona publishes its
-    # Ubuntu builds solely in testing so far (Debian builds are in main);
-    # every other package is exact-pinned to a main version, so nothing else
-    # can drift.
-    components: [main, testing]
+    components: [main]
     key-id: 4D1BB29D63D98E422B2113B19334A25F8507EFA5
-    # NOTE: percona-valkey-bundle is deliberately NOT staged — its Depends
-    # needs percona-valkey-ldap, whose Ubuntu builds are (as of 2026-08-24)
-    # only in the testing component (main carries Debian builds only),
-    # making the meta uninstallable from Ubuntu main. Components are pinned
-    # individually instead.
+    # NOTE: percona-valkey-bundle is deliberately NOT staged — components are
+    # pinned individually so each exact version is explicit.
 
 apps:
   valkey-server:
@@ -140,15 +133,15 @@ parts:
   packages-deb:
     plugin: nil
     stage-packages:
-      - percona-valkey-server=1:9.1.2-1.resolute
-      - percona-valkey-tools=1:9.1.2-1.resolute
-      - percona-valkey-sentinel=1:9.1.2-1.resolute
-      - percona-valkey-compat-redis=1:9.1.2-1.resolute
-      - percona-valkey-json=1.0.2-3.resolute
-      - percona-valkey-bloom=1.0.1-3.resolute
-      - percona-valkey-search=1.2.0-3.resolute
-      - percona-valkey-audit=1.0.0-3.resolute
-      - percona-valkey-ldap=1.1.1-3.resolute
+      - percona-valkey-server=1:9.1.4-1.resolute
+      - percona-valkey-tools=1:9.1.4-1.resolute
+      - percona-valkey-sentinel=1:9.1.4-1.resolute
+      - percona-valkey-compat-redis=1:9.1.4-1.resolute
+      - percona-valkey-json=1.0.3-3.resolute
+      - percona-valkey-bloom=1.0.1-6.resolute
+      - percona-valkey-search=1.2.1-3.resolute
+      - percona-valkey-audit=1.0.0-6.resolute
+      - percona-valkey-ldap=1.1.1-6.resolute
       - util-linux
 
     organize:

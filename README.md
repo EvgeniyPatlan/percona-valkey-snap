@@ -4,8 +4,8 @@ Percona for Valkey packaged as a strict-confinement snap: Valkey — the
 open-source, Linux Foundation-backed key/value datastore — plus Percona's
 full module bundle (valkey-json, valkey-bloom, valkey-search,
 valkey-audit, and valkey-ldap), all preloaded and staged unmodified from
-Percona's official apt packages at `repo.percona.com/valkey-91/apt`. One
-track/branch (`9.1/edge`) is published so far. Base: `core26`.
+Percona's official apt packages at `repo.percona.com/valkey-92/apt`. One
+branch per track: `9.1/edge` and `9.2/edge`. Base: `core26`.
 
 ## Why this snap
 
@@ -23,6 +23,7 @@ rest of the Percona snap family.
 | Branch | apt source | Version |
 |---|---|---|
 | `9.1/edge` | `repo.percona.com/valkey-91/apt` (resolute, main) | 9.1.4-1 |
+| `9.2/edge` | `repo.percona.com/valkey-92/apt` (resolute, main) | 9.2.1-2 |
 
 Every package is exact-version-pinned, so nothing can drift.
 
@@ -149,7 +150,7 @@ Every push and pull request runs the full spread suite against a real
 snapd install inside an LXD `ubuntu-24.04` VM, on both `amd64` and
 `arm64`. Suites: `cli_compat`, `persistence`, `sentinel_service`,
 `smoke`, and `upgrade` (currently marked `manual` until the snap is
-published to `9.1/edge`).
+published to `9.2/edge`).
 
 To reproduce locally:
 
@@ -206,7 +207,7 @@ Review the diff, then commit and push as usual.
 
 ### Scope
 
-The script only updates pins within the current track (`9.1`). A new
+The script only updates pins within the current track (`9.2`). A new
 Percona major version means a new track/branch and, per the Percona
 publishing model for Valkey, a new apt repository path
 (`repo.percona.com/valkey-<NN>/apt`) — that's a manual, one-time setup, not
